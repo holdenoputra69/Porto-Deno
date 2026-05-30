@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Holdeno Putra Aqhsal — Portfolio</title>
+<style>
+  :root {
+    --navy:   #1A2F4A;
+    --blue:   #2563A8;
+    --mid:    #3A7CA5;
+    --light:  #EFF6FF;
+    --teal:   #0D6E6E;
+    --lteal:  #E6F7F7;
+    --green:  #1B5E20;
+    --lgreen: #E8F5E9;
+    --orange: #C2410C;
+    --lorng:  #FFF7ED;
+    --gray:   #374151;
+    --lgray:  #6B7280;
+    --rule:   #E5E7EB;
+    --white:  #FFFFFF;
+    --bg:     #F9FAFB;
+    --card:   #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2E4F6E 60%, var(--teal) 100%);
+    color: white;
+    padding: 72px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 3px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700;
+    margin: 0 auto 20px;
+    letter-spacing: -1px;
+    color: white;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    position: relative; z-index: 1;
+  }
+  .hero .tagline {
+    font-size: 16px;
+    opacity: 0.8;
+    margin: 8px 0 20px;
+    position: relative; z-index: 1;
+  }
+  .hero .contact-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .chip:hover { background: rgba(255,255,255,0.22); }
+
+  /* ── NAV ── */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--rule);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 24px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+  }
+  nav a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--lgray);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  section {
+    padding: 52px 0 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:last-child { border-bottom: none; }
+
+  .sec-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 28px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .entry-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .entry-date {
+    font-size: 12.5px;
+    color: var(--lgray);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .entry-org {
+    font-size: 13.5px;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .entry-org .loc {
+    color: var(--lgray);
+    font-style: normal;
+    font-size: 12px;
+    margin-left: 8px;
+  }
+
+  ul.bullets {
+    padding-left: 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  ul.bullets li {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.55;
+  }
+
+  /* ── TAGS ── */
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 14px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tag-blue  { background: #DBEAFE; color: #1E40AF; }
+  .tag-teal  { background: #CCFBF1; color: #0F766E; }
+  .tag-green { background: #DCFCE7; color: #166534; }
+  .tag-orange{ background: #FFEDD5; color: #9A3412; }
+  .tag-gray  { background: #F3F4F6; color: #374151; }
+
+  /* ── PROGRAM GRID (PAMA) ── */
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .program-item {
+    background: var(--light);
+    border: 1px solid #BFDBFE;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .program-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .program-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .program-desc {
+    font-size: 12px;
+    color: var(--lgray);
+    margin-top: 2px;
+  }
+
+  /* ── IMPACT STATS ── */
+  .stats-row {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    margin: 20px 0 8px;
+  }
+  .stat-box {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    border-radius: 12px;
+    padding: 18px 24px;
+    flex: 1; min-width: 130px; text-align: center;
+  }
+  .stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .skill-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--mid);
+    flex-shrink: 0;
+  }
+
+  /* ── QUOTE/HIGHLIGHT ── */
+  .highlight {
+    background: linear-gradient(135deg, var(--lteal), #F0FDF4);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+    color: var(--lgray);
+    background: white;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { gap: 10px; }
+    .stat-box { padding: 14px 16px; }
+    .stat-number { font-size: 22px; }
+    nav a { padding: 12px 12px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar">HP</div>
+  <h1>Holdeno Putra Aqhsal</h1>
+  <p class="tagline">Social Welfare Professional &nbsp;·&nbsp; Community Development &nbsp;·&nbsp; Peacebuilding</p>
+  <div class="contact-chips">
+    <a class="chip" href="mailto:holdeno.putra@gmail.com">✉ holdeno.putra@gmail.com</a>
+    <a class="chip" href="tel:+628131607585">📞 +62 813-1607-5885</a>
+    <a class="chip" href="https://linkedin.com/in/holdenoputra" target="_blank">🔗 LinkedIn</a>
+    <span class="chip">📍 Depok, West Java</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#programs">Programs</a>
+  <a href="#organizations">Organizations</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+</nav>
+
+<div class="container">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="sec-label">Introduction</p>
+    <p class="sec-title">About Me</p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Years Field Experience</div>
+      </div>
+      <div class="stat-box" style="background: linear-gradient(135deg, var(--teal), #0F9693);">
+        <div class="stat-number">13</div>
+        <div class="stat-label">Ex-Convicts Rehabilitated</div>
+      </div>
+      <div class="stat-box" style="background: linear-gradient(135deg, #1B5E20, #2E7D32);">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">CSR Programs Managed</div>
+      </div>
+      <div class="stat-box" style="background: linear-gradient(135deg, #6B21A8, #7C3AED);">
+        <div class="stat-number">3.68</div>
+        <div class="stat-label">GPA / 4.00 · UI</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <p style="font-size:15px; line-height:1.75; color: var(--gray);">
+        I am a Social Welfare graduate from Universitas Indonesia with over two years of hands-on experience working at the intersection of community development, social intervention, and peacebuilding. My work has taken me from remote mining communities in Kalimantan to rehabilitation centers for former terrorism convicts and correctional facilities for juvenile detainees — environments that have shaped my belief that meaningful change begins with trust, context, and consistent presence.
+      </p>
+      <br/>
+      <p style="font-size:15px; line-height:1.75; color: var(--gray);">
+        I bring a strong foundation in needs assessment, participatory program design, stakeholder engagement, and field documentation — complemented by leadership experience in research-driven organizational development at the university level. I am driven by the conviction that social programs are only as good as the relationships they are built on.
+      </p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="sec-label">Work History</p>
+    <p class="sec-title">Professional Experience</p>
+
+    <!-- PAMA -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">CSR Officer — Fresh Graduate Development Program</div>
+        <div class="entry-date">Jan 2025 – Jan 2026</div>
+      </div>
+      <div class="entry-org">PT Pamapersada Nusantara <span class="loc">· Kalimantan, Indonesia</span></div>
+
+      <div class="highlight">
+        Managed end-to-end community development programs at an active coal mining concession area in Kalimantan, working directly with local communities, indigenous customary leaders, and regional government to ensure responsible and sustained corporate social engagement.
+      </div>
+
+      <ul class="bullets">
+        <li>Conducted monthly and annual community needs assessments to map socio-demographic conditions and build the evidence base for targeted development programs.</li>
+        <li>Evaluated the potential social impact of mining operations during early-stage development, ensuring alignment with responsible business and community-protection standards.</li>
+        <li>Maintained conducive work environments through culturally sensitive engagement, mediating community concerns and facilitating resolution of local grievances.</li>
+        <li>Built and sustained relationships with local government bodies, customary leaders, community figures, and program beneficiaries across the operational area.</li>
+      </ul>
+
+      <div class="tags">
+        <span class="tag tag-blue">Community Development</span>
+        <span class="tag tag-teal">Stakeholder Engagement</span>
+        <span class="tag tag-green">Needs Assessment</span>
+        <span class="tag tag-orange">Conflict Mediation</span>
+        <span class="tag tag-gray">CSR Program Management</span>
+        <span class="tag tag-gray">Field Reporting</span>
+      </div>
+    </div>
+
+    <!-- RUANG DAMAI -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Junior Assessor — Aksi Damai Program</div>
+        <div class="entry-date">Jan 2024 – Dec 2024</div>
+      </div>
+      <div class="entry-org">Yayasan Ruang Damai Indonesia <span class="loc">· Depok, Indonesia</span></div>
+
+      <div class="highlight">
+        Worked directly in counter-terrorism rehabilitation and community reintegration — one of Indonesia's most sensitive social intervention contexts — supporting former terrorism convicts, their families, and juvenile detainees through structured assessment and individualized program design.
+      </div>
+
+      <ul class="bullets">
+        <li>Conducted structured field assessments for targeted individuals, collecting primary data through in-depth interviews and secondary data from program records, with a strict three-day report turnaround.</li>
+        <li>Produced comprehensive assessment reports documenting physical and psychological conditions, recent developments, key challenges, and contextual data for 13 former terrorism convicts.</li>
+        <li>Designed individualized intervention plans based on assessment findings, supporting each participant's rehabilitation and social reintegration process through trust-based, sustained engagement.</li>
+        <li>Worked closely with <strong>children of former terrorism convicts</strong> — a highly stigmatized group rarely served by conventional social programs — providing targeted psychosocial support.</li>
+        <li>Participated in <strong>Training of Trainers (ToT)</strong> for juvenile correctional officers and anak didik at a children's detention facility, building local institutional capacity for ongoing intervention delivery.</li>
+        <li>Contributed to the development of the Aksi Damai program blueprint to ensure long-term sustainability and alignment with national deradicalization frameworks.</li>
+      </ul>
+
+      <div class="tags">
+        <span class="tag tag-orange">Deradicalization</span>
+        <span class="tag tag-blue">Social Assessment</span>
+        <span class="tag tag-teal">Rehabilitation</span>
+        <span class="tag tag-green">Child Protection</span>
+        <span class="tag tag-gray">Intervention Planning</span>
+        <span class="tag tag-gray">Training of Trainers</span>
+        <span class="tag tag-gray">Report Writing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <p class="sec-label">Impact Highlights</p>
+    <p class="sec-title">Key Programs & Initiatives</p>
+
+    <p style="font-size:14.5px; color:var(--lgray); margin-bottom:20px;">
+      During my tenure at PT Pamapersada Nusantara, I contributed to or directly managed the following CSR programs for communities in the operational area:
+    </p>
+
+    <div class="program-grid">
+      <div class="program-item">
+        <div class="program-icon">🌿</div>
+        <div>
+          <div class="program-name">Desa ProKlim Restoration</div>
+          <div class="program-desc">Community-led village climate conservation program</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🦺</div>
+        <div>
+          <div class="program-name">Sekolah K3LH</div>
+          <div class="program-desc">Occupational health & safety literacy for schools</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🎓</div>
+        <div>
+          <div class="program-name">Beasiswa SMA</div>
+          <div class="program-desc">Scholarship support for high school students</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🤝</div>
+        <div>
+          <div class="program-name">Community Support Program</div>
+          <div class="program-desc">Livelihood support for local community members</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🌱</div>
+        <div>
+          <div class="program-name">School Environment Clean-Up</div>
+          <div class="program-desc">Environmental program on National Education Day</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🏫</div>
+        <div>
+          <div class="program-name">Pendampingan Adiwiyata</div>
+          <div class="program-desc">Eco-school accreditation coaching & mentoring</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🌾</div>
+        <div>
+          <div class="program-name">Integrated Farming System</div>
+          <div class="program-desc">Sustainable agri system mentoring for local farmers</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">🛍️</div>
+        <div>
+          <div class="program-name">UMKM Binaan Introduction</div>
+          <div class="program-desc">Local SME development & market access facilitation</div>
+        </div>
+      </div>
+      <div class="program-item">
+        <div class="program-icon">❤️</div>
+        <div>
+          <div class="program-name">Bakti Sosial</div>
+          <div class="program-desc">Community social service & welfare outreach program</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUANG DAMAI PROGRAMS -->
+    <p style="font-size:14.5px; color:var(--lgray); margin: 28px 0 16px;">
+      At Yayasan Ruang Damai Indonesia, key interventions included:
+    </p>
+
+    <div class="program-grid">
+      <div class="program-item" style="background: #FFF7ED; border-color: #FED7AA;">
+        <div class="program-icon">🕊️</div>
+        <div>
+          <div class="program-name">Aksi Damai Rehabilitation</div>
+          <div class="program-desc">Deradicalization & social reintegration for 13 ex-convicts</div>
+        </div>
+      </div>
+      <div class="program-item" style="background: #FFF7ED; border-color: #FED7AA;">
+        <div class="program-icon">👶</div>
+        <div>
+          <div class="program-name">Children of Convicts Support</div>
+          <div class="program-desc">Psychosocial support for stigmatized children & families</div>
+        </div>
+      </div>
+      <div class="program-item" style="background: #FFF7ED; border-color: #FED7AA;">
+        <div class="program-icon">📋</div>
+        <div>
+          <div class="program-name">Training of Trainers (ToT)</div>
+          <div class="program-desc">Capacity building for juvenile correctional staff & anak didik lapas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIZATIONS -->
+  <section id="organizations">
+    <p class="sec-label">Campus & Volunteer</p>
+    <p class="sec-title">Organizational Experience</p>
+
+    <!-- BEM KABIRO -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Head of Research & Development Bureau</div>
+        <div class="entry-date">Feb 2023 – Dec 2023</div>
+      </div>
+      <div class="entry-org">BEM FISIP Universitas Indonesia <span class="loc">· Depok, Indonesia</span></div>
+      <ul class="bullets">
+        <li>Led a team of 2 division heads and 10 members, overseeing the full Research & Development function of the faculty's student executive board.</li>
+        <li>Formulated research guidelines for division head candidates and served as data/research advisor to cross-divisional heads.</li>
+        <li>Routinely conducted quality checks on bureau outputs including project reports, market research, and program documentation.</li>
+        <li>Managed external communication with faculty-level organizations and communities on data and research development needs.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-blue">Team Leadership</span>
+        <span class="tag tag-teal">Research Management</span>
+        <span class="tag tag-gray">Organizational Development</span>
+        <span class="tag tag-gray">Data-Driven Planning</span>
+      </div>
+    </div>
+
+    <!-- BEM KADIV -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Head of Organizational Development Division</div>
+        <div class="entry-date">Apr 2022 – Dec 2022</div>
+      </div>
+      <div class="entry-org">BEM FISIP UI — Research & Development Bureau <span class="loc">· Depok, Indonesia</span></div>
+      <ul class="bullets">
+        <li>Managed, guided, and collaborated with 1 division head partner and 9 bureau members across the research and development function.</li>
+        <li>Formulated a comprehensive bureau work plan for one full administration year: 4 work programs + 2 BAU workflows with standardized report templates.</li>
+        <li>Initiated 3 internal skill-upgrading sessions to build team competencies in research methodology and program management.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-blue">Program Planning</span>
+        <span class="tag tag-green">Capacity Building</span>
+        <span class="tag tag-gray">Team Management</span>
+      </div>
+    </div>
+
+    <!-- EKSPLORASI DESA KITA -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Deputy Head of Media & Propaganda Division</div>
+        <div class="entry-date">Aug 2021 – Jan 2022 &nbsp;·&nbsp; 2 years</div>
+      </div>
+      <div class="entry-org">Eksplorasi Desa Kita Program <span class="loc">· Community Documentation Initiative</span></div>
+      <ul class="bullets">
+        <li>Conducted field interviews with local residents and community figures in target villages for social media content research.</li>
+        <li>Wrote, reviewed, and supervised content produced by the division team, ensuring thematic quality and community representation.</li>
+        <li>Participated across two program cycles, contributing to community documentation and public awareness about rural social issues.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-teal">Field Research</span>
+        <span class="tag tag-orange">Community Storytelling</span>
+        <span class="tag tag-gray">Content Strategy</span>
+      </div>
+    </div>
+
+    <!-- SALT UI -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Vice Project Officer — SALT UI 2022</div>
+        <div class="entry-date">Aug 2022 – Nov 2022</div>
+      </div>
+      <div class="entry-org">HMIKS UI — Himpunan Mahasiswa Ilmu Kesejahteraan Sosial <span class="loc">· Universitas Indonesia</span></div>
+      <ul class="bullets">
+        <li>Co-led the Social Act & Leadership Training (SALT UI) — the official orientation program for incoming Social Welfare batch 2022.</li>
+        <li>Planned and developed "Road to Social Action" activities, overseeing end-to-end execution of event, MC, and support divisions.</li>
+        <li>Contributed to speaker selection and key decision-making for the program's educational sessions on social action and leadership.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-blue">Event Leadership</span>
+        <span class="tag tag-green">Youth Development</span>
+        <span class="tag tag-gray">Program Coordination</span>
+      </div>
+    </div>
+
+    <!-- MAHAABDI -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Participant — Mahaabdi Kesos UI</div>
+        <div class="entry-date">During Undergraduate Studies</div>
+      </div>
+      <div class="entry-org">Program Pengabdian Masyarakat — Ilmu Kesejahteraan Sosial FISIP UI <span class="loc">· Universitas Indonesia</span></div>
+      <ul class="bullets">
+        <li>Participated in the community service and social engagement program organized by the Social Welfare department.</li>
+        <li>Applied social welfare competencies in direct community settings, contributing to the department's commitment to real-world social action.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-teal">Community Service</span>
+        <span class="tag tag-blue">Social Intervention</span>
+        <span class="tag tag-gray">Practical Training</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="sec-label">Academic Background</p>
+    <p class="sec-title">Education</p>
+
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Bachelor of Social Welfare (S.Sos.)</div>
+        <div class="entry-date">Aug 2020 – Jul 2024</div>
+      </div>
+      <div class="entry-org">Universitas Indonesia, Faculty of Social & Political Science (FISIP) <span class="loc">· GPA: 3.68 / 4.00 · Accreditation: Unggul (Excellent)</span></div>
+      <ul class="bullets">
+        <li><strong>Relevant Coursework:</strong> Social Intervention Planning · Needs & Risk Assessment · Program Evaluation · Social Research Methods · Community Development · Corporate Social Responsibility · Organizational Culture & People Management</li>
+        <li>Applied coursework through field practicums involving direct social intervention with children, youth, and community groups.</li>
+        <li>Actively engaged in academic research at the BEM Research & Development Bureau, contributing data-driven studies to organizational planning.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-blue">Social Welfare</span>
+        <span class="tag tag-teal">Community Development</span>
+        <span class="tag tag-green">Social Research</span>
+        <span class="tag tag-gray">Program Evaluation</span>
+        <span class="tag tag-gray">CSR</span>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="card">
+      <div class="entry-header">
+        <div class="entry-title">Muda Berdamai — Social Enterprise Grant Proposal</div>
+        <div class="entry-date">Apr – Dec 2024</div>
+      </div>
+      <div class="entry-org">Indika Foundation Impact Grant (Bibit & Mekar) <span class="loc">· Group Project</span></div>
+      <ul class="bullets">
+        <li>Developed a holistic grant proposal outlining a comprehensive approach to elevating peacebuilding impact for Indonesian youth.</li>
+        <li>Led program development to transform Muda Berdamai 2024 into an impact-driven initiative around youth engagement in human rights.</li>
+        <li>Planned and facilitated a public webinar educating young people on peacebuilding principles and advocacy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="sec-label">Capabilities</p>
+    <p class="sec-title">Skills & Tools</p>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Core Competencies</div>
+        <div class="skill-item"><div class="skill-dot"></div>Community Needs Assessment</div>
+        <div class="skill-item"><div class="skill-dot"></div>Social Intervention Planning</div>
+        <div class="skill-item"><div class="skill-dot"></div>Stakeholder Engagement</div>
+        <div class="skill-item"><div class="skill-dot"></div>Conflict Mediation</div>
+        <div class="skill-item"><div class="skill-dot"></div>Program Evaluation & MEL</div>
+        <div class="skill-item"><div class="skill-dot"></div>Field Documentation & Reporting</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Research & Analysis</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>Qualitative Research</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>Quantitative Research</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>NVivo (Qualitative Analysis)</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>Gephi (Network Analysis)</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>Sociodemographic Mapping</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--teal)"></div>Data-Driven Program Design</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Leadership & Facilitation</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Team Leadership</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Workshop Facilitation</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Training of Trainers</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Organizational Development</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Community Mobilization</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--green)"></div>Cross-Sector Coordination</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Languages</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>Microsoft Office Suite</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>Google Workspace</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>Canva</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>Zoom Workplace</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>Indonesian (Native)</div>
+        <div class="skill-item"><div class="skill-dot" style="background:var(--orange)"></div>English (Professional Proficiency)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>Holdeno Putra Aqhsal</strong> &nbsp;·&nbsp; Social Welfare Professional &nbsp;·&nbsp; Universitas Indonesia</p>
+  <p style="margin-top:6px;">holdeno.putra@gmail.com &nbsp;·&nbsp; +62 813-1607-5885 &nbsp;·&nbsp; linkedin.com/in/holdenoputra</p>
+</footer>
+
+</body>
+</html>
